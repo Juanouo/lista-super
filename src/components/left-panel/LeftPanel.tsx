@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { useListState } from '@/hooks/useListState';
 import { SectionBlock } from './SectionBlock';
+import { SearchBar } from './SearchBar';
+import { SearchResults } from './SearchResults';
 
 function slugify(text: string): string {
   return text
@@ -16,6 +18,8 @@ export function LeftPanel() {
   const { state, addCustomSection } = useListState();
   const [addingSect, setAddingSect] = useState(false);
   const [sectName, setSectName] = useState('');
+  const [query, setQuery] = useState('');
+  const searching = query.trim().length > 0;
 
   const submitSection = () => {
     const name = sectName.trim();
@@ -29,11 +33,20 @@ export function LeftPanel() {
   return (
     <div className="p-4 max-w-lg mx-auto">
       <h1 className="text-2xl font-bold mb-4">Lista del Súper</h1>
-      {state.sections.map((section) => (
-        <SectionBlock key={section.id} section={section} />
-      ))}
 
-      <div className="mt-4 px-2">
+      <div className="mb-2">
+        <SearchBar value={query} onChange={setQuery} />
+      </div>
+
+      {searching ? (
+        <SearchResults sections={state.sections} query={query.trim()} />
+      ) : (
+        state.sections.map((section) => (
+          <SectionBlock key={section.id} section={section} />
+        ))
+      )}
+
+      <div className={searching ? 'hidden' : 'mt-4 px-2'}>
         {addingSect ? (
           <input
             autoFocus
