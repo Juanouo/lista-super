@@ -68,7 +68,9 @@ Next.js 14 app (App Router) + Supabase + Tailwind + Radix UI.
 - `GET /api/lists` — list saved shopping lists
 - `POST /api/lists` — save current active items as a new list
 - `GET /api/lists/[id]` — fetch a single saved list
+- `GET/POST /api/monthly`, `PATCH/DELETE /api/monthly/[id]` — monthly chores checklist
 
 **Pages:**
 - `/` — main shopping list builder
 - `/listas` — history of saved shopping lists
+- `/mensual` — synced monthly chores checklist (`monthly_chores` + `monthly_chore_checks` tables; a check row per chore per month `YYYY-MM` in America/Santiago, so each month starts empty. Chores with no check for the previous month show in a warning banner until marked done). `TabNav` switches between `/` and `/mensual`.

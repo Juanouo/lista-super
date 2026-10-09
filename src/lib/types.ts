@@ -35,3 +35,16 @@ export interface SavedListSummary {
 export interface SavedList extends SavedListSummary {
   items: ActiveItem[];
 }
+
+export interface MonthlyChore {
+  id: string;
+  name: string;
+  position: number;
+  created_at: string;
+  checks: MonthlyCheck[];
+}
+
+export interface MonthlyCheck {
+  month: string; // YYYY-MM
+  done_at: string;
+}

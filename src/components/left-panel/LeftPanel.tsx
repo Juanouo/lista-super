@@ -5,6 +5,7 @@ import { useListState } from '@/hooks/useListState';
 import { SectionBlock } from './SectionBlock';
 import { SearchBar } from './SearchBar';
 import { SearchResults } from './SearchResults';
+import { TabNav } from '@/components/nav/TabNav';
 
 function slugify(text: string): string {
   return text
@@ -32,6 +33,7 @@ export function LeftPanel() {
 
   return (
     <div className="p-4 max-w-lg mx-auto">
+      <TabNav />
       <h1 className="text-2xl font-bold mb-4">Lista del Súper</h1>
 
       <div className="mb-2">
