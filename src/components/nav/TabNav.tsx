@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils';
 const TABS = [
   { href: '/', label: 'Súper' },
   { href: '/mensual', label: 'Mensual' },
+  { href: '/elsa', label: 'Elsa' },
 ];
 
 export function TabNav() {
