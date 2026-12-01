@@ -1,12 +1,13 @@
-// Rendered per request so the month is always the current one
+// Rendered per request so the month is always up to date
 export const dynamic = 'force-dynamic';
 
 import { TabNav } from '@/components/nav/TabNav';
-import { formatMonthKey, monthKey } from '@/lib/monthly';
+import { formatMonthKey, monthKey, previousMonthKey } from '@/lib/monthly';
 import { formatCLP, PAY_BY_WEDNESDAYS, PREVIRED_URL, wednesdaysIn } from '@/lib/elsa';
 
 export default function ElsaPage() {
-  const month = monthKey(new Date());
+  // Salary is paid at the start of each month for the previous month
+  const month = previousMonthKey(monthKey(new Date()));
   const wednesdays = wednesdaysIn(month);
   const pay = PAY_BY_WEDNESDAYS[wednesdays.length];
 
@@ -16,7 +17,7 @@ export default function ElsaPage() {
 
       <h1 className="text-2xl font-bold mb-1">Elsa</h1>
       <p className="text-sm text-muted-foreground mb-4">
-        <span className="capitalize">{formatMonthKey(month)}</span>: {wednesdays.length} miércoles (
+        Sueldo de <span>{formatMonthKey(month)}</span>: {wednesdays.length} miércoles (
         {wednesdays.join(', ')})
       </p>
 
