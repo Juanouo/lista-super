@@ -5,6 +5,7 @@ export const PAY_BY_WEDNESDAYS: Record<number, { previred: number; liquido: numb
 };
 
 export const PREVIRED_URL = 'https://www.previred.com/wPortal/login/login.jsp';
+export const DROPBOX_URL = 'https://www.dropbox.com/home/Elsa%20Fernandez';
 
 /** Day-of-month numbers of every Wednesday in a 'YYYY-MM' month */
 export function wednesdaysIn(key: string): number[] {

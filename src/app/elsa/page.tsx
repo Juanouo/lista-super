@@ -3,7 +3,7 @@ export const dynamic = 'force-dynamic';
 
 import { TabNav } from '@/components/nav/TabNav';
 import { formatMonthKey, monthKey, previousMonthKey } from '@/lib/monthly';
-import { formatCLP, PAY_BY_WEDNESDAYS, PREVIRED_URL, wednesdaysIn } from '@/lib/elsa';
+import { DROPBOX_URL, formatCLP, PAY_BY_WEDNESDAYS, PREVIRED_URL, wednesdaysIn } from '@/lib/elsa';
 
 export default function ElsaPage() {
   // Salary is paid at the start of each month for the previous month
@@ -44,6 +44,15 @@ export default function ElsaPage() {
       ) : (
         <p className="text-sm text-destructive">No hay monto definido para {wednesdays.length} miércoles.</p>
       )}
+
+      <a
+        href={DROPBOX_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-block mt-4 text-sm underline underline-offset-2 hover:text-primary"
+      >
+        Carpeta en Dropbox ↗
+      </a>
     </div>
   );
 }
